@@ -17,6 +17,6 @@ stopifnot(!is.na(a))
 m <- tryCatch(SeuratObject::GetAssayData(obj, assay = a, layer = "counts"),
               error = function(e) SeuratObject::GetAssayData(obj, assay = a, slot = "counts"))
 m <- as(m, "CsparseMatrix"); storage.mode(m@x) <- "double"
-saveRDS(m, file.path(out_dir, "grna_matrix.rds"))
-write.csv(data.frame(id = rownames(m), name = rownames(m)), file.path(out_dir, "guide_features.csv"), row.names = FALSE)
+saveRDS(m, paste0(out_dir, "grna_matrix.rds"))
+write.csv(data.frame(id = rownames(m), name = rownames(m)), paste0(out_dir, "guide_features.csv"), row.names = FALSE)
 cat(sprintf("wrote %d guides x %d cells -> %sgrna_matrix.rds\n", nrow(m), ncol(m), out_dir))

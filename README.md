@@ -5,8 +5,9 @@ gRNA-count matrix used by the sceptre3 guide-assignment benchmarking (registry k
 
 - **Source:** `GSE249416_Perturb_sg.qs.gz` — a **legacy Seurat `.qs`** object; the `Crispr` assay holds the
   per-cell guide UMI counts.
-- **⚠️ Requires R 4.4 + the `qs` package** (legacy `qs` does not compile on R ≥ 4.6). Run `run_all.sh` with a
-  4.4 `Rscript` (e.g. `rig run 4.4 -- ./run_all.sh`).
+- **⚠️ Requires R 4.4 + the `qs` package** (legacy `qs` does not compile on R ≥ 4.6). Run each step with a 4.4
+  `Rscript`, e.g. `` `rig which 4.4-arm64` `` (the installed alias) or the explicit binary:
+  `/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/bin/Rscript create_grna_matrix_2.R`.
 
 ## Pipeline
 ```sh
